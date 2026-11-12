@@ -39,3 +39,7 @@
 ### routers/measurement.py
 
 - Koodi copilotin kirjoittama, minun tarkistama ja muokkaama.
+
+### database/sensor_crud.py
+
+- Koodi copilotin kirjoittama, minun tarkistama ja muokkaama.
