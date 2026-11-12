@@ -34,11 +34,13 @@
 
 ### database/models.py
 
-- Koodi copilotin kirjoittama, minun tarkistama ja muokkaama.
+- Koodi copilotin tekemä kirjoittamani spectin perusteella, minun tarkistama ja
+  muokkaama.
 
-### routers/measurement.py
+### routers/sensor.py
 
-- Koodi copilotin kirjoittama, minun tarkistama ja muokkaama.
+- Koodi copilotin kirjoittama antamieni endpointien avulla, minun tarkistama ja
+  muokkaama.
 
 ### database/sensor_crud.py
 

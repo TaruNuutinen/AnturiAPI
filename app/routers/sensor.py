@@ -75,7 +75,6 @@ def create_sensor(
     )
 
 # Päivitä anturin status
-# !!! TARKISTA PITÄÄKÖ TÄNNE OLLA VIRHEPALAUTUKSET
 @router.put("/{sensor_id}/status")
 def update_sensor_status(
     *,

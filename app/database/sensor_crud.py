@@ -6,15 +6,11 @@ from sqlmodel import Session, select
 from .models import (
     SensorDb,
     SensorIn,
-    SensorSingle,
+    # SensorSingle,
     MeasurementDb
 )
 
-def get_all_sensors(session: Session):
-    return session.exec(select(SensorDb)).all()
 
-"""
-FILTER OMINAISUUDELLA
 def get_all_sensors(
     session: Session,
     status_filter: bool | None = None
@@ -27,9 +23,7 @@ def get_all_sensors(
         )
 
     return session.exec(statement).all()
-"""
 
-# tästä eteenpäin tekoälyn tekemä koodi TARKASTAMATTA!
 
 def get_sensors_by_block(
     session: Session,
@@ -64,7 +58,7 @@ def get_sensor_by_id(
     if not sensor:
         raise HTTPException(
             status_code=404,
-            detail="Anturia ei löydy"
+            detail="Anturia id:llä {sensor_id} ei löydy"
         )
 
     measurement_query = select(MeasurementDb).where(
@@ -133,7 +127,7 @@ def update_sensor_status(
     if not sensor:
         raise HTTPException(
             status_code=404,
-            detail="Anturia ei löydy"
+            detail="Anturia id:llä {sensor_id} ei löydy"
         )
 
     sensor.status = status_value
@@ -158,7 +152,7 @@ def update_sensor_block(
     if not sensor:
         raise HTTPException(
             status_code=404,
-            detail="Anturia ei löydy"
+            detail="Anturia id:llä {sensor_id} ei löydy"
         )
 
     sensor.block = block
