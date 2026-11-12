@@ -1,7 +1,7 @@
 from sqlmodel import Session, create_engine, SQLModel   
 
 connect_args = {'check_same_thread': False}
-engine = create_engine("sqlite:///anturit.db", echo=True,
+engine = create_engine("sqlite:///anturit.db", echo=True, # muista poistaa viralliseen versioon
                        connect_args=connect_args)
 
 def create_db():

@@ -31,7 +31,7 @@ ohjelmallisesti normaalitilaan.
 Näiden pohjalta rakennetaan tietokantataulut sopivilla suhteilla, Jokaisella
 resurssilla on oma tietokantataulunsa.
 
-### Data (anturista)
+### Measurement (anturista)
 
 - id int (unique)
 - lämpötila float (Celsius yhden desimaalin tarkkuudella)
@@ -62,9 +62,10 @@ resurssilla on oma tietokantataulunsa.
 ### Tietyn lohkon anturit
 
 - GET `/anturit/{lohko}`
-- Palauttaa (Tunniste, tila ja viimeisin mitta-arvo ja sen aikaleima)
-- jos lohkoa ei löydy palauttaa 404 ("lohkoa {lohko} ei löydy")
+- Palauttaa listan tietyn lohkon antureista (Tunniste, tila ja viimeisin
+  mitta-arvo ja sen aikaleima)
 - `{"id": 1, "Tila": True, "lämpötila": 18,1, "aikaleima": vvvv-kk-ppT00:00:00}`
+- jos lohkoa ei löydy palauttaa 404 ("lohkoa {lohko} ei löydy")
 
 ### Yksittäinen anturi
 

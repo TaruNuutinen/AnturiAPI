@@ -31,3 +31,11 @@
   luoda järkevästi yhden tuloksen poistava endpoint"
 - Vastauksen perusteella lisäsin jokaiselle mittaustulokselle oman id:n, jotta
   poistaminen on helppoa ja turvallista.
+
+### database/models.py
+
+- Koodi copilotin kirjoittama, minun tarkistama ja muokkaama.
+
+### routers/measurement.py
+
+- Koodi copilotin kirjoittama, minun tarkistama ja muokkaama.

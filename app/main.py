@@ -1,6 +1,6 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
-from .routers import anturit, data, tila
+from .routers import measurement, sensor, status
 from .database.database import create_db
 
 @asynccontextmanager
@@ -9,6 +9,6 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(lifespan=lifespan)
-app.include_router(anturit.router)
-app.include_router(data.router)
-app.include_router(tila.router)
+app.include_router(sensor.router)
+app.include_router(measurement.router)
+app.include_router(status.router)
