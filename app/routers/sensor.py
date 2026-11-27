@@ -38,7 +38,7 @@ def get_all_sensors(*, session: Session = Depends(get_session), status_filter: b
     return crud.get_all_sensors(session, status_filter)
 
 # tietyn lohkon anturit
-@router.get("/block/{block}", response_model=list[SensorBlockView])
+@router.get("/{block}", response_model=list[SensorDb])
 def get_sensors_by_block(*, session: Session = Depends(get_session), block: str):
     return crud.get_sensors_by_block(session, block)
 

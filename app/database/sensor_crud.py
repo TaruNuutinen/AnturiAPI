@@ -2,6 +2,7 @@ from datetime import datetime
 
 from fastapi import HTTPException
 from sqlmodel import Session, select
+from ..database.status_crud import create_status_change
 
 from .models import (
     SensorDb,
@@ -58,7 +59,7 @@ def get_sensor_by_id(
     if not sensor:
         raise HTTPException(
             status_code=404,
-            detail="Anturia id:llä {sensor_id} ei löydy"
+            detail=f"Anturia id:llä {sensor_id} ei löydy"
         )
 
     measurement_query = select(MeasurementDb).where(
@@ -117,7 +118,7 @@ def create_sensor(
 def update_sensor_status(
     session: Session,
     sensor_id: int,
-    status_value: bool
+    new_status: bool
 ):
     sensor = session.get(
         SensorDb,
@@ -130,7 +131,14 @@ def update_sensor_status(
             detail="Anturia id:llä {sensor_id} ei löydy"
         )
 
-    sensor.status = status_value
+    if sensor.status != new_status:
+        sensor.status = new_status
+
+        create_status_change(
+            session,
+            sensor_id=sensor.id,
+            status=new_status
+        )
 
     session.add(sensor)
     session.commit()

@@ -64,7 +64,7 @@ resurssilla on oma tietokantataulunsa.
 - GET `/anturit/{lohko}`
 - Palauttaa listan tietyn lohkon antureista (Tunniste, tila ja viimeisin
   mitta-arvo ja sen aikaleima)
-- `{"id": 1, "Tila": True, "lämpötila": 18,1, "aikaleima": vvvv-kk-ppT00:00:00}`
+- `{"anturin_id": 1, "Tila": True, "lämpötila": 18,1, "aikaleima": vvvv-kk-ppT00:00:00}`
 - jos lohkoa ei löydy palauttaa 404 ("lohkoa {lohko} ei löydy")
 
 ### Yksittäinen anturi

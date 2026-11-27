@@ -45,3 +45,16 @@
 ### database/sensor_crud.py
 
 - Koodi copilotin kirjoittama, minun tarkistama ja muokkaama.
+
+### sensorien simulointi
+
+- "ohjeistuksen mukaan anturit lähettävät ohjelmaan dataa eli lämpötiloja ja
+  aikaleimoja tasaisin väliajoin. kuinka demoan tämän ohjelmassani? "
+
+- Ai kirjoitti minulle tiedoston `sensor_simulator.py`
+
+## 27.11.2026
+
+### database/status_crud.py
+
+- Koodi copilotin kirjoittama, minun tarkastama ja muokkaama.
