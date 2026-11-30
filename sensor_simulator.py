@@ -13,7 +13,7 @@ while True:
             requests.post(
                 "http://localhost:8000/measurement",
                 json={
-                    "sensor_id": 1,
+                    "sensor_id": sensor["id"],
                     "temperature": round(
                         random.uniform(18, 25),
                         1
@@ -21,6 +21,8 @@ while True:
                 }
             )
 
-    print("Mittaus lähetetty anturille {sensor[`id`]}")
+            print(f"Mittaus lähetetty anturilta {sensor}")
+
+    
 
     time.sleep(10)

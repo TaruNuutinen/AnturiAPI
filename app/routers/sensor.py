@@ -38,11 +38,6 @@ router = APIRouter(prefix="/sensor", tags=["sensors"])
 def get_all_sensors(*, session: Session = Depends(get_session), status_filter: bool | None = None):
     return crud.get_all_sensors(session, status_filter)
 
-# tietyn lohkon anturit
-@router.get("/{block}", response_model=list[SensorDb])
-def get_sensors_by_block(*, session: Session = Depends(get_session), block: str):
-    return crud.get_sensors_by_block(session, block)
-
 # yksittäinen anturi
 @router.get("/{sensor_id}", response_model=SensorSingle)
 def get_sensor_by_id(
@@ -58,6 +53,13 @@ def get_sensor_by_id(
         start,
         end
     )
+
+# tietyn lohkon anturit
+@router.get("/block/{block}", response_model=list[SensorDb])
+def get_sensors_by_block(*, session: Session = Depends(get_session), block: str):
+    return crud.get_sensors_by_block(session, block)
+
+
 
 # Lisää anturi
 @router.post(

@@ -9,7 +9,7 @@ from .models import (
 # simulaattorin lähettämän datan tallennus
 def create_measurement(
     session: Session,
-    measurement: MeasurementIn
+    measurement: MeasurementIn,
 ):
 
     sensor = session.get(SensorDb, measurement.sensor_id)

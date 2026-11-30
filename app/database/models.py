@@ -41,13 +41,13 @@ class MeasurementBase(SQLModel):
     temperature: float # yhden desimaalin tarkkuudella Celsiuksia.
 
 class MeasurementIn(MeasurementBase):
-    pass
+    sensor_id: int
     
 
 class MeasurementDb(MeasurementBase, table=True):
     id: int = Field(default=None, primary_key=True)
 
-    timestamp: datetime = Field(default_factory=datetime(timezone.utc))
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
     sensor_id: int | None = Field(
         default=None,
