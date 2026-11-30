@@ -32,6 +32,7 @@ from ..database.database import get_session
 router = APIRouter(prefix="/sensor", tags=["sensors"])
 
 # Luotu Modelsit ennen polkuja
+# Hae kaikki anturit
 @router.get("", response_model=list[SensorDb])
 # Luo ekana crud funktiot
 def get_all_sensors(*, session: Session = Depends(get_session), status_filter: bool | None = None):
@@ -62,7 +63,7 @@ def get_sensor_by_id(
 @router.post(
     "",
     status_code=status.HTTP_201_CREATED,
-    response_model=SensorDb
+    response_model=SensorSingle
 )
 def create_sensor(
     *,

@@ -36,8 +36,27 @@ from fastapi import HTTPException
 from sqlmodel import Session, select
 
 from .models import (
-    StatusDb
+    StatusDb,
+    SensorDb
 )
+
+def get_sensors_by_status(
+        session: Session,
+        status: bool
+):
+    statement = select(SensorDb).where(
+            SensorDb.status == status
+        )
+
+    sensors = session.exec(statement).all()
+
+    if not sensors:
+            raise HTTPException(
+                status_code=404,
+                detail=f"Yhtään sensoria ei ole valitsemassasi tilassa."
+            )
+
+    return sensors
 
 def get_status_history(
     session: Session,
