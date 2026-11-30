@@ -58,3 +58,11 @@
 ### database/status_crud.py
 
 - Koodi copilotin kirjoittama, minun tarkastama ja muokkaama.
+
+## 30.11.2026
+
+### virheiden etsintä
+
+- Käytin copilotia etsimään koodistani virheitä. Selvisi, että
+  routeres/status.py tiedostossa polku "/graph" täytyy olla ennen "/{sensor_id}"
+  polkua

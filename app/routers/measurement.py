@@ -1,23 +1,21 @@
 """
 Endpointit
 
-Kaikki anturit
-    GET /anturit
-    - suodatus tilan perusteella
-    - `/anturit?Tila=True`
-Anturit lohkon perusteella
-    GET /anturit/{lohko}
-Yksittäinen anturi
-    GET /anturi/{id}
-    - suodatus mitta-arvot tiettyjen ajankohtien välille
-    - `?start=206-11-01T00:00:00&end=206-11-05T23:59:59`
-Lisää anturi
-    POST /anturi
-    {"lohko": "lohko"}
-Päivitä anturin tila
-    PUT /anturi/{id}
-    {"tila": true}
-Päivitä anturin lohko
-    PUT /anturi/{id}
-    {"lohko": "lohko"}
+Get data
 """
+
+from fastapi import APIRouter, Depends
+from sqlmodel import Session, select
+from ..database.database import get_session
+from ..database.models import MeasurementIn
+from ..database import measurement_crud as crud
+
+router = APIRouter(prefix="/measurement", tags=["measurement"])
+
+# Anturin lähettämä datan tallennus
+@router.post("")
+def create_measurement(
+    measurement: MeasurementIn,
+    session: Session = Depends(get_session)
+):
+    return crud.create_measurement(session, measurement)

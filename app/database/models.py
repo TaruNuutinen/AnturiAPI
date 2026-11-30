@@ -42,11 +42,12 @@ class MeasurementBase(SQLModel):
 
 class MeasurementIn(MeasurementBase):
     pass
+    
 
 class MeasurementDb(MeasurementBase, table=True):
     id: int = Field(default=None, primary_key=True)
 
-    timestamp: datetime = Field(default_factory=datetime.now(timezone.utc))
+    timestamp: datetime = Field(default_factory=datetime(timezone.utc))
 
     sensor_id: int | None = Field(
         default=None,

@@ -3,17 +3,24 @@ import time
 import requests
 
 while True:
-    requests.post(
-        "http://localhost:8000/data",
-        json={
-            "sensor_id": 1,
-            "temperature": round(
-                random.uniform(18, 25),
-                1
-            )
-        }
-    )
+    sensors = requests.get(
+        "http://localhost:8000/sensor"
+    ).json()
 
-    print("Mittaus lähetetty")
+    for sensor in sensors:
+        if sensor["status"]:
+
+            requests.post(
+                "http://localhost:8000/measurement",
+                json={
+                    "sensor_id": 1,
+                    "temperature": round(
+                        random.uniform(18, 25),
+                        1
+                    )
+                }
+            )
+
+    print("Mittaus lähetetty anturille {sensor[`id`]}")
 
     time.sleep(10)

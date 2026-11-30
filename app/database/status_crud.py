@@ -97,13 +97,6 @@ def get_graph(
     start_time: datetime,
     end_time: datetime
 ):
-
-    # Lisätään UTC-aikavyöhyke, jos sitä ei ole
-    if start_time.tzinfo is None:
-        start_time = start_time.replace(tzinfo=timezone.utc)
-
-    if end_time.tzinfo is None:
-        end_time = end_time.replace(tzinfo=timezone.utc)
     
     statement = (
         select(StatusDb)
