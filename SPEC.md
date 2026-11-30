@@ -91,10 +91,10 @@ resurssilla on oma tietokantataulunsa.
 
 ### Graafi
 
-- GET `/tila?start=2026-11-01&end=2026-11-30`
+- GET `/tila/graafi?start=2026-11-01&end=2026-11-30`
 - Palauttaa kaikki tilamuutokset, jotka sattuvat valitulle ajankohdalle.
 - FrontEnd voi päättää mistä asioista haluaa graafin piirtää
-- `{"id": 1, "Tila": False, "aikaleima": "2026-11-01T09:45:00"}`
+- `{"anturi_id": 1, "Tila": False, "aikaleima": "2026-11-01T09:45:00"}`
 
 ### Lisätä antureita järjestelmään
 

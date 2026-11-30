@@ -30,7 +30,7 @@ class StatusSingle(SQLModel):
 
 """
 
-from datetime import datetime
+from datetime import datetime, timezone
 
 from fastapi import HTTPException
 from sqlmodel import Session, select
@@ -91,3 +91,33 @@ def create_status_change(
 
     session.add(status_change)
 
+# Funktio graafi
+def get_graph(
+    session: Session,
+    start_time: datetime,
+    end_time: datetime
+):
+
+    # Lisätään UTC-aikavyöhyke, jos sitä ei ole
+    if start_time.tzinfo is None:
+        start_time = start_time.replace(tzinfo=timezone.utc)
+
+    if end_time.tzinfo is None:
+        end_time = end_time.replace(tzinfo=timezone.utc)
+    
+    statement = (
+        select(StatusDb)
+        .where(StatusDb.timestamp >= start_time)
+        .where(StatusDb.timestamp <= end_time)
+        .order_by(StatusDb.timestamp)
+    )
+
+    events = session.exec(statement).all()
+
+    if not events:
+            raise HTTPException(
+                status_code=404,
+                detail=f"Valitulle ajankohdalle {start_time} - {end_time} ei löytynyt tilamuutoksia"
+            )
+
+    return events

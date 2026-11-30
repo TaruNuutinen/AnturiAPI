@@ -87,6 +87,7 @@ class StatusDb(StatusBase, table=True):
 
 class StatusSingle(SQLModel):
     id: int
+    sensor_id: int
     status: bool
     timestamp: datetime
 
