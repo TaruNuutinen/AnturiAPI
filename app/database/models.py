@@ -23,6 +23,9 @@ class SensorDb(SensorBase, table=True):
         back_populates="sensor"
     )
 
+    latest_temperature: float | None = None
+    latest_measurement_time: datetime | None = None
+
 class SensorList(SQLModel):
     id: int
     block: str
@@ -31,8 +34,8 @@ class SensorList(SQLModel):
 class SensorBlockView(SQLModel):
     id: int
     status: bool
-    temperature: float | None
-    timestamp: datetime | None
+    latest_temperature: float | None
+    latest_measurement_time: datetime | None
 
 
 # MEASUREMENT

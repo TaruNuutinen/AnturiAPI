@@ -26,6 +26,12 @@ def create_measurement(
     )
 
     session.add(db_measurement)
+
+    # Päivitä anturin viimeisin mittaus
+    sensor.latest_temperature = measurement.temperature
+    sensor.latest_measurement_time = db_measurement.timestamp
+
+    session.add(sensor)    
     session.commit()
     session.refresh(db_measurement)
 

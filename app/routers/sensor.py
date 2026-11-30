@@ -25,7 +25,7 @@ from datetime import datetime
 
 from fastapi import APIRouter, status, Depends
 from sqlmodel import Session
-from ..database.models import SensorDb, SensorBlockView, SensorIn, SensorSingle
+from ..database.models import SensorDb, SensorBlockView, SensorIn, SensorSingle, SensorList
 from ..database import sensor_crud as crud
 from ..database.database import get_session
 
@@ -33,7 +33,7 @@ router = APIRouter(prefix="/sensor", tags=["sensors"])
 
 # Luotu Modelsit ennen polkuja
 # Hae kaikki anturit
-@router.get("", response_model=list[SensorDb])
+@router.get("", response_model=list[SensorList])
 # Luo ekana crud funktiot
 def get_all_sensors(*, session: Session = Depends(get_session), status_filter: bool | None = None):
     return crud.get_all_sensors(session, status_filter)
@@ -55,7 +55,7 @@ def get_sensor_by_id(
     )
 
 # tietyn lohkon anturit
-@router.get("/block/{block}", response_model=list[SensorDb])
+@router.get("/block/{block}", response_model=list[SensorBlockView])
 def get_sensors_by_block(*, session: Session = Depends(get_session), block: str):
     return crud.get_sensors_by_block(session, block)
 
