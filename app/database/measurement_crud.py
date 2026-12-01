@@ -17,7 +17,7 @@ def create_measurement(
     if sensor is None:
         raise HTTPException(
             status_code=404,
-            detail="Sensor not found"
+            detail="Sensor not found", status_code=status.HTTP_404_NOT_FOUND
         )
 
     db_measurement = MeasurementDb(

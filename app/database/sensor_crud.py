@@ -1,13 +1,12 @@
 from datetime import datetime
 
-from fastapi import HTTPException
+from fastapi import HTTPException, status
 from sqlmodel import Session, select
 from ..database.status_crud import create_status_change
 
 from .models import (
     SensorDb,
     SensorIn,
-    # SensorSingle,
     MeasurementDb
 )
 
@@ -39,7 +38,7 @@ def get_sensors_by_block(
     if not sensors:
         raise HTTPException(
             status_code=404,
-            detail=f"Lohkoa {block} ei löydy"
+            detail=f"Lohkoa {block} ei löydy", status_code=status.HTTP_404_NOT_FOUND
         )
 
     return sensors
@@ -59,7 +58,7 @@ def get_sensor_by_id(
     if not sensor:
         raise HTTPException(
             status_code=404,
-            detail=f"Anturia id:llä {sensor_id} ei löydy"
+            detail=f"Anturia id:llä {sensor_id} ei löydy", status_code=status.HTTP_404_NOT_FOUND
         )
 
     measurement_query = select(MeasurementDb).where(
@@ -128,7 +127,7 @@ def update_sensor_status(
     if not sensor:
         raise HTTPException(
             status_code=404,
-            detail=f"Anturia id:llä {sensor_id} ei löydy"
+            detail=f"Anturia id:llä {sensor_id} ei löydy", status_code=status.HTTP_404_NOT_FOUND
         )
 
     if sensor.status != new_status:
@@ -160,7 +159,7 @@ def update_sensor_block(
     if not sensor:
         raise HTTPException(
             status_code=404,
-            detail="Anturia id:llä {sensor_id} ei löydy"
+            detail="Anturia id:llä {sensor_id} ei löydy", status_code=status.HTTP_404_NOT_FOUND
         )
 
     sensor.block = block
