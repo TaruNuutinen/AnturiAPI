@@ -1,4 +1,4 @@
-from fastapi import HTTPException
+from fastapi import HTTPException, status, Response
 from sqlmodel import Session
 from .models import (
     MeasurementIn,
@@ -36,3 +36,18 @@ def create_measurement(
     session.refresh(db_measurement)
 
     return db_measurement
+
+
+# Poista mittaustulos id:n perusteella
+
+def delete_measurement_by_id(session: Session, id: int):
+    measurement = session.get(MeasurementDb, id)
+    if not measurement:
+        raise HTTPException(
+            detail=f"Mittaustulosta id:llä {id} ei löytynyt", status_code=status.HTTP_404_NOT_FOUND
+        )
+
+    session.delete(measurement)
+    session.commit()
+
+    return Response(status_code=status.HTTP_204_NO_CONTENT)

@@ -9,7 +9,7 @@
 from datetime import datetime
 from fastapi import APIRouter, Depends
 from sqlmodel import Session
-from ..database.models import StatusSingle, SensorDb, StatusDb
+from ..database.models import StatusSingle, SensorList, StatusDb
 from ..database import status_crud as crud
 from ..database.database import get_session
 
@@ -26,7 +26,7 @@ def get_status_history(*, session: Session = Depends(get_session), sensor_id: in
     return crud.get_status_history(session, sensor_id)
 
 # Hae anturit tilan mukaan
-@router.get("", response_model=list[SensorDb])
+@router.get("", response_model=list[SensorList])
 def get_sensors_by_status(*, session: Session = Depends(get_session), status: bool):
     return crud.get_sensors_by_status(session, status)
 

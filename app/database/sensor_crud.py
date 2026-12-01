@@ -128,7 +128,7 @@ def update_sensor_status(
     if not sensor:
         raise HTTPException(
             status_code=404,
-            detail="Anturia id:llä {sensor_id} ei löydy"
+            detail=f"Anturia id:llä {sensor_id} ei löydy"
         )
 
     if sensor.status != new_status:

@@ -95,12 +95,10 @@ class StatusSingle(SQLModel):
     status: bool
     timestamp: datetime
 
-
-# DETAILED SENSOR VIEW
+# Detailet sensor model
 
 class SensorSingle(SQLModel):
     id: int
     block: str
     status: bool
-
     measurements: list[MeasurementSingle] | None
