@@ -16,8 +16,8 @@ def create_measurement(
 
     if sensor is None:
         raise HTTPException(
-            status_code=404,
-            detail="Sensor not found", status_code=status.HTTP_404_NOT_FOUND
+            detail="Sensor not found", 
+            status_code=status.HTTP_404_NOT_FOUND
         )
 
     db_measurement = MeasurementDb(
@@ -44,7 +44,8 @@ def delete_measurement_by_id(session: Session, id: int):
     measurement = session.get(MeasurementDb, id)
     if not measurement:
         raise HTTPException(
-            detail=f"Mittaustulosta id:llä {id} ei löytynyt", status_code=status.HTTP_404_NOT_FOUND
+            detail=f"Mittaustulosta id:llä {id} ei löytynyt", 
+            status_code=status.HTTP_404_NOT_FOUND
         )
 
     session.delete(measurement)

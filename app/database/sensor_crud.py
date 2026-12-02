@@ -37,8 +37,8 @@ def get_sensors_by_block(
 
     if not sensors:
         raise HTTPException(
-            status_code=404,
-            detail=f"Lohkoa {block} ei löydy", status_code=status.HTTP_404_NOT_FOUND
+            detail=f"Lohkoa {block} ei löydy", 
+            status_code=status.HTTP_404_NOT_FOUND
         )
 
     return sensors
@@ -57,7 +57,6 @@ def get_sensor_by_id(
 
     if not sensor:
         raise HTTPException(
-            status_code=404,
             detail=f"Anturia id:llä {sensor_id} ei löydy", status_code=status.HTTP_404_NOT_FOUND
         )
 
@@ -126,7 +125,6 @@ def update_sensor_status(
 
     if not sensor:
         raise HTTPException(
-            status_code=404,
             detail=f"Anturia id:llä {sensor_id} ei löydy", status_code=status.HTTP_404_NOT_FOUND
         )
 
@@ -158,7 +156,6 @@ def update_sensor_block(
 
     if not sensor:
         raise HTTPException(
-            status_code=404,
             detail="Anturia id:llä {sensor_id} ei löydy", status_code=status.HTTP_404_NOT_FOUND
         )
 

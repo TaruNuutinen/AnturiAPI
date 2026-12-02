@@ -52,8 +52,8 @@ def get_sensors_by_status(
 
     if not sensors:
             raise HTTPException(
-                status_code=404,
-                detail=f"Yhtään sensoria ei ole valitsemassasi tilassa.", status_code=status.HTTP_404_NOT_FOUND
+                detail=f"Yhtään sensoria ei ole valitsemassasi tilassa.", 
+                status_code=status.HTTP_404_NOT_FOUND
             )
 
     return sensors
@@ -72,8 +72,8 @@ def get_status_history(
 
     if not status_changes:
         raise HTTPException(
-            status_code=404,
-            detail=f"Sensorille {sensor_id} ei löytynyt tilamuutoksia", status_code=status.HTTP_404_NOT_FOUND
+            detail=f"Sensorille {sensor_id} ei löytynyt tilamuutoksia", 
+            status_code=status.HTTP_404_NOT_FOUND
         )
 
     return status_changes
@@ -109,8 +109,8 @@ def get_graph(
 
     if not events:
             raise HTTPException(
-                status_code=404,
-                detail=f"Valitulle ajankohdalle {start_time} - {end_time} ei löytynyt tilamuutoksia", status_code=status.HTTP_404_NOT_FOUND
+                detail=f"Valitulle ajankohdalle {start_time} - {end_time} ei löytynyt tilamuutoksia", 
+                status_code=status.HTTP_404_NOT_FOUND
             )
 
     return events
