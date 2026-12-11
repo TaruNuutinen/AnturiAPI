@@ -7,29 +7,40 @@ anturi tietää oman id:n, muttei mihin lohkoon se kuuluu. Lohkot ovat fyysisiä
 alueita, joihin jokainen anturi kuuluu. Lämpötilat Celsius asteina yhden
 desimaalin tarkkuudella. Anturiin virhetilan tunnistus. Virhetilassa ei lähetä
 lämpötilatietoja. Ilmoittaa virhetilasta palvelimelle. Voidaan muuttaa
-ohjelmallisesti normaalitilaan.
+ohjelmallisesti normaali- tai virhetilaan.
+
+Sovelluksella voi:
 
 - Lisätä antureita järjestelmään
 - Muuttaa anturin tilaa
-- Muuttaa lohkoa johon anturi kuuluu
+- Muuttaa lohkoa, johon anturi kuuluu
 - Poistaa yksittäinen mittatulos
-
-- Listaamaan kaikki anturit (Näytetään tunniste, lohko ja tila)
-- Listaamaan tietyn lohkon anturit (Näytetään tunniste, tila sekä viimeisin
+- Listata kaikki anturit (Näytetään tunniste, lohko ja tila)
+- Listata tietyn lohkon anturit (Näytetään tunniste, tila sekä viimeisin
   mitta-arvo ja sen aikaleima)
-- Näyttämään yksittäisen anturin kaikki tiedot (Näytetään tunniste, lohko, tila
-  ja mitta-arvot ajanhetkille)
+- Näyttää yksittäisen anturin kaikki tiedot (Näytetään tunniste, lohko, tila ja
+  mitta-arvot ajanhetkille)
   - oletuksena 10 mittatulosta
   - näkymässä voidaan valita myös näyttämään mitta-arvo tiettyjen ajankohtien
     välille
-- näyttämään yksittäisen anturin kaikki tilamuutokset ajankohtineen
+- Näyttää yksittäisen anturin kaikki tilamuutokset ajankohtineen
 - Hakea anturit niiden nykyisen tilan mukaan (näytetään tunniste, lohko ja tila)
-- Näyttää graafin virhetilanteiden esiintymisajankohdista
+- Näyttää listan tilamuutoksista, jotka esiintyvät annettujen syötteiden
+  (end_time&start_time) mukaan rajatulla alueella.
+  - Näistä on mahdollista frontissa tehdä haluttu graafi
+  - Palauttaa: tilamuutoksen_id, anturi_id, aikaleima, tila
 
 ## Resurssit
 
 Näiden pohjalta rakennetaan tietokantataulut sopivilla suhteilla, Jokaisella
 resurssilla on oma tietokantataulunsa.
+
+### Anturi
+
+- ID int (unique) ei voi muuttaa
+- Lohko, muutettavissa
+- Tila normaali/virhe (boolean)
+- Mittatulokset (lista)
 
 ### Measurement (anturista)
 
@@ -38,16 +49,9 @@ resurssilla on oma tietokantataulunsa.
 - aikaleima
 - anturi (viittauksena anturi.id) int
 
-### Anturi
-
-- ID int (unique) ei voi muuttaa
-- Tila normaali/virhe (boolean)
-- Data (lista)
-- Lohko, muutettavissa
-
 ### Tila
 
-- Tila: false (boolean)
+- Tila: Boolean(True/False)
 - aikaleima
 - anturi (viittauksena antrui.id) int
 
@@ -124,31 +128,31 @@ resurssilla on oma tietokantataulunsa.
 
 #### Tallentaa mittatuloksen tietokantaan
 
-- POST `/data`
+- POST `/measurement`
 - Sisään tulee `{"anturi_id": 1, "lämpötila": 21.1}`
 - Mittatulokselle tulee myös uniikki id sekä aikaleima.
 - Palauttaa luodun tietokanta-objektin, 201 Created
 
 #### Poistaa yksittäisen mittatuloksen
 
-- DELETE `/data/{id}`
+- DELETE `/measurement/{id}`
 - Id on mittaustuloksen tunniste, jos ei löydy palauttaa 404 ("id:tä ei löydy")
-- onnistuessa palautuu No Contet, 204
+- onnistuessa palautuu: No Contet, 204
 
 ## Projektipuu
 
 Luodaan sovellus app-kansioon, jonka alla on oma routers-hakemisto. Sieltä
 löytyy jokaiselle resurssille omat endpointit omissa router-tiedodstoissaan.
 Näissä ei tehdä mitään muuta kuin kutsutaan database-paketin moduuleja ja niissä
-olevia funktioista
+olevia funktioita
 
 App-hakemiston alta löytyy myös database-hakemisto, jossa on kaikki
-CRUD-toiminnallisuuksiin liittyvät asiat ja SQL-mallien mallit omassa
-tiedostossaan.
+CRUD-toiminnallisuuksiin liittyvät asiat, jokainene resurssi omissa
+tiedostoissaan sekä SQL-mallien mallit omassa models.py tiedostossaan.
 
 - /app
   - /routers
-    - data.py
+    - measurement.py
     - anturit.py
     - tila.py
   - /database
@@ -156,6 +160,6 @@ tiedostossaan.
     - models.py
     - tila_crud.py
     - anturit_crud.py
-    - data_crud.py
+    - measurement_crud.py
   - main.py
   - anturi.db

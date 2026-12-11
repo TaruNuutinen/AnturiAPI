@@ -1,14 +1,21 @@
 # AnturiAPI
 
+Toteutin tämän RestAPI-sovelluksen kerrosarkkitehtuuri periaatteella, pythonia
+ja FastAPIa käyttäen.
+
 ## Miksi päädyin käyttämiini resursseihin?
 
 Minulla on resursseina anturi(sensor), tila(status) ja mittatulos(measurement).
 Lisäksi olisin voinut ottaa omaksi resurssiksi lohkon, mutta loppujen lopuksi
-lohkolla ei ollut paljoa omia toiminnallisuuksia, joten otin sen anturin
-yhteyteen. Tilasta ja mittatuloksista halusin omat resurssit, koska halusin
-tehdä niille omat tietokanta taulut. Mielestäni tämä helpotti niiden käsittelyä
-ja sain aikaleimat sinne järkevästi. Mittaustulokset ja statukset omissa
-tauluissaan helpotttaa tarvittavien tietojen hakemista.
+lohkolla ei ollut paljoa omia toiminnallisuuksia, joten otin sen
+anturi-resurssin yhteyteen. Tilasta ja mittatuloksista halusin omat resurssit,
+koska halusin tehdä niille omat tietokanta taulut. Mielestäni tämä helpotti
+niiden käsittelyä ja sain aikaleimat sinne järkevästi. Mittaustulokset ja
+statukset omissa tauluissaan helpotttaa tarvittavien tietojen hakemista. Näistä
+tauluista oli myös helppo saada esimerkiksi listoja anturi-olioille. Jos
+tulevaisuudessa anturit lähettäisivät muutakin dataa kuin lämpötiloja, jossain
+vaiheessa olisi hyvä miettiä, pitääkö ne kaikki saman mittatulos-resurssin alla
+vai lähteekö jakamaan useampaan resurssiin.
 
 ## Mikä ohjasi endpointien polkusuunnittelua?
 
@@ -28,4 +35,6 @@ Pyysin selittämään miksi asiat tehdään näin, eikä jollain toisella tavall
 taas tai paremminkin tämä työ muistutteli mieleen kuinka versionhallinta sujuu.
 Opin viemään käytäntöön opintojaksolla opitun teorian. Olen selaillut paljon
 opintojakson materiaalia, esimerkki koodeja ja luento kalvoja. Opin miten
-helppoa ja antoisaa RestAPIn tekeminen FastAPIlla on.
+helppoa ja antoisaa RestAPIn tekeminen FastAPIlla on. Jäin miettimään, pitäisikö
+ohjelma olla tehty täysin samoilla nimillä, kuin spec.mdssä olen määritellyt.
+Olisi ollut hauska opetella ja rakennella vielä testit ohjelmalle.
