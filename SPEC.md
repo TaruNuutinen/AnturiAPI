@@ -53,13 +53,15 @@ resurssilla on oma tietokantataulunsa.
 
 ## Endpointit
 
-### Kaikki anturit
+### Anturit
+
+#### Kaikki anturit
 
 - GET `/anturit`
 - Palauttaa listan antureita (Tunniste, lohko ja tila)
 - `{"id": 1, "lohko": "A13_13", "Tila": True}`
 
-### Tietyn lohkon anturit
+#### Tietyn lohkon anturit
 
 - GET `/anturit/{lohko}`
 - Palauttaa listan tietyn lohkon antureista (Tunniste, tila ja viimeisin
@@ -67,7 +69,7 @@ resurssilla on oma tietokantataulunsa.
 - `{"anturin_id": 1, "Tila": True, "lämpötila": 18,1, "aikaleima": vvvv-kk-ppT00:00:00}`
 - jos lohkoa ei löydy palauttaa 404 ("lohkoa {lohko} ei löydy")
 
-### Yksittäinen anturi
+#### Yksittäinen anturi
 
 - GET `/anturit/{id}`
 - Palauttaa (Tunniste(jättäisin tämän pois, koska haetaan jo tunnisteen avulla),
@@ -77,26 +79,7 @@ resurssilla on oma tietokantataulunsa.
 - suodatus mitta-arvot tiettyjen ajankohtien välille
 - `?start=206-11-01T00:00:00&end=206-11-05T23:59:59`
 
-### Yksittäisen anturin tilamuutokset
-
-- GET `/tila/{id}`
-- Palauttaa listan kaikista anturin tilamuutoksista ajankohtineen
-- jos id:tä ei löydy palauttaa 404 ("id:tä ei löydy")
-
-### Hakee anturit tilan mukaan
-
-- GET `/anturit?Tila=True`
-- Palauttaa kaikki anturit pyydetyn tilan mukaan
-- `{"id": 1, "lohko": "A13_13", "Tila": True}`
-
-### Graafi
-
-- GET `/tila/graafi?start=2026-11-01&end=2026-11-30`
-- Palauttaa kaikki tilamuutokset, jotka sattuvat valitulle ajankohdalle.
-- FrontEnd voi päättää mistä asioista haluaa graafin piirtää
-- `{"anturi_id": 1, "Tila": False, "aikaleima": "2026-11-01T09:45:00"}`
-
-### Lisätä antureita järjestelmään
+#### Lisätä antureita järjestelmään
 
 - POST `/anturit`
 - Sisään tulee `{"lohko": "A13_13"}`
@@ -104,19 +87,49 @@ resurssilla on oma tietokantataulunsa.
 - Anturin tila oletuksena: true
 - palauttaa luodun tietokanta-objektin, 201 Created
 
-### Muuttaa anturin tilaa
+#### Muuttaa anturin tilaa
 
 - PUT `/anturit/{id}/tila`
 - Sisään tulee `{"tila": true}`
 - jos id:tä ei löydy palauttaa 404 ("id:tä ei löydy")
 
-### Muuttaa anturin lohkoa
+#### Muuttaa anturin lohkoa
 
 - PUT `/anturit/{id}/lohko`
 - Sisään tulee `{"lohko": "B1_2"}`
 - jos id:tä ei löydy palauttaa 404 ("id:tä ei löydy")
 
-### Poistaa yksittäisen mittatuloksen
+### Tilat
+
+#### Yksittäisen anturin tilamuutokset
+
+- GET `/tila/{id}`
+- Palauttaa listan kaikista anturin tilamuutoksista ajankohtineen
+- jos id:tä ei löydy palauttaa 404 ("id:tä ei löydy")
+
+#### Hakee anturit tilan mukaan
+
+- GET `/tila?Tila=True`
+- Palauttaa kaikki anturit pyydetyn tilan mukaan
+- `{"id": 1, "lohko": "A13_13", "Tila": True}`
+
+#### Graafi
+
+- GET `/tila/graafi?start=2026-11-01&end=2026-11-30`
+- Palauttaa kaikki tilamuutokset, jotka sattuvat valitulle ajankohdalle.
+- FrontEnd voi päättää mistä asioista haluaa graafin piirtää
+- `{"anturi_id": 1, "Tila": False, "aikaleima": "2026-11-01T09:45:00"}`
+
+### Mittatulokset
+
+#### Tallentaa mittatuloksen tietokantaan
+
+- POST `/data`
+- Sisään tulee `{"anturi_id": 1, "lämpötila": 21.1}`
+- Mittatulokselle tulee myös uniikki id sekä aikaleima.
+- Palauttaa luodun tietokanta-objektin, 201 Created
+
+#### Poistaa yksittäisen mittatuloksen
 
 - DELETE `/data/{id}`
 - Id on mittaustuloksen tunniste, jos ei löydy palauttaa 404 ("id:tä ei löydy")

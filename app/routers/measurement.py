@@ -4,7 +4,7 @@ Endpointit
 Get data
 """
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, status, Depends
 from sqlmodel import Session
 
 from ..database.database import get_session
@@ -14,7 +14,7 @@ from ..database import measurement_crud as crud
 router = APIRouter(prefix="/measurement", tags=["measurement"])
 
 # Anturin lähettämä datan tallennus
-@router.post("", response_model=MeasurementSingle)
+@router.post("", status_code=status.HTTP_201_CREATED, response_model=MeasurementSingle)
 def create_measurement(
     *,
     session: Session = Depends(get_session),

@@ -53,6 +53,8 @@
 
 - Ai kirjoitti minulle tiedoston `sensor_simulator.py`
 
+- Tiedosto ei ollut ihan järkevät, muokattiin sitä yhdessä Copilotin kanssa.
+
 ## 27.11.2026
 
 ### database/status_crud.py

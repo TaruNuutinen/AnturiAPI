@@ -16,7 +16,7 @@ def create_measurement(
 
     if sensor is None:
         raise HTTPException(
-            detail="Sensor not found", 
+            detail=f"Sensoria ei löytynyt", 
             status_code=status.HTTP_404_NOT_FOUND
         )
 

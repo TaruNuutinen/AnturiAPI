@@ -7,7 +7,8 @@ from ..database.status_crud import create_status_change
 from .models import (
     SensorDb,
     SensorIn,
-    MeasurementDb
+    MeasurementDb,
+    SensorSingle
 )
 
 
